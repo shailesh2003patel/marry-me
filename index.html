@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Marry Me?</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      color: white;
+      text-align: center;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      margin-bottom: 10px;
+    }
+
+    #tease {
+      font-size: clamp(1rem, 3.5vw, 1.3rem);
+      margin-top: 10px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .buttons {
+      margin-top: 30px;
+    }
+
+    button {
+      padding: 14px 34px;
+      font-size: clamp(16px, 4vw, 20px);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    #yes {
+      background-color: #2ecc71;
+      color: white;
+      margin-right: 15px;
+    }
+
+    #no {
+      background-color: #e74c3c;
+      color: white;
+      position: fixed;
+      transition: transform 0.25s ease, left 0.25s ease, top 0.25s ease;
+    }
+
+    #message {
+      margin-top: 40px;
+      font-size: clamp(1.5rem, 5vw, 2.2rem);
+      display: none;
+    }
+
+    /* Mobile spacing improvement */
+    @media (max-width: 600px) {
+      .buttons {
+        margin-top: 20px;
+      }
+
+      #yes {
+        margin-right: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Do you Love me? YANI 💍❤️</h1>
+  <div id="tease">😜 NO is not an option!</div>
+
+  <div class="buttons">
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+  </div>
+
+  <div id="message">
+    🎉 Congratulations! <br>
+    Thank you for choosing to be a part of my life forever ❤️
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const tease = document.getElementById("tease");
+    const message = document.getElementById("message");
+
+    const teaseTexts = [
+      "😜 NO is not an option!",
+      "😂 Oops! Try YES",
+      "❤️ Destiny says YES",
+      "🙈 NO ran away!",
+      "😏 You know the answer"
+    ];
+
+    function showTease() {
+      tease.textContent = teaseTexts[Math.floor(Math.random() * teaseTexts.length)];
+      tease.style.opacity = 1;
+      setTimeout(() => tease.style.opacity = 0, 1200);
+    }
+
+    function moveNoButton() {
+      const padding = 15;
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+
+      const maxX = window.innerWidth - btnWidth - padding;
+      const maxY = window.innerHeight - btnHeight - padding;
+
+      const x = Math.random() * Math.max(0, maxX);
+      const y = Math.random() * Math.max(0, maxY);
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+
+      showTease();
+    }
+
+    // Initial safe position
+    moveNoButton();
+
+    // Escape on every attempt
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("mousedown", moveNoButton);
+    noBtn.addEventListener("touchstart", moveNoButton);
+
+    yesBtn.addEventListener("click", () => {
+      // Mobile vibration
+      if (navigator.vibrate) {
+        navigator.vibrate([200, 100, 200]);
+      }
+
+      message.style.display = "block";
+      tease.style.display = "none";
+      noBtn.style.display = "none";
+    });
+  </script>
+
+</body>
+</html>
